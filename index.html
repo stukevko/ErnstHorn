@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ernst Horn GmbH – Fliesen-, Heizung- und Sanitär-Meisterbetrieb in Ludwigshafen. Über 25 Jahre Kompetenz für exklusive Bäder, Naturstein und moderne Sanitärtechnik.">
+  <title>Ernst Horn GmbH | Fliesen-, Heizung- und Sanitär-Meisterbetrieb</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#fbfbf9',
+            slate: '#2d3142',
+            'slate-light': '#4a4f63',
+            'slate-muted': '#8b8f9e',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            widest: '0.25em',
+            ultra: '0.35em',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Fade-in on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.15s; }
+    .fade-in-delay-2 { transition-delay: 0.3s; }
+    .fade-in-delay-3 { transition-delay: 0.45s; }
+
+    /* Hero parallax subtle effect */
+    .hero-image {
+      transform: scale(1.05);
+      transition: transform 8s ease-out;
+    }
+    .hero-loaded .hero-image {
+      transform: scale(1);
+    }
+
+    /* Thin elegant divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #2d3142 20%, #2d3142 80%, transparent);
+      opacity: 0.15;
+    }
+
+    /* Header backdrop */
+    .header-scrolled {
+      background-color: rgba(251, 251, 249, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45, 49, 66, 0.06);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Image hover */
+    .service-image {
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-image:hover {
+      transform: scale(1.03);
+    }
+
+    /* Selection color */
+    ::selection {
+      background-color: #2d3142;
+      color: #fbfbf9;
+    }
+  </style>
+</head>
+
+<body class="bg-sand text-slate font-sans font-light antialiased overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════ -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center justify-between h-20 lg:h-24">
+
+        <!-- Logo -->
+        <a href="#start" class="group">
+          <span class="font-serif text-lg lg:text-xl font-medium tracking-ultra text-slate uppercase">
+            Ernst Horn
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-10">
+          <a href="#start" class="nav-link text-xs tracking-widest uppercase text-slate-light hover:text-slate transition-colors duration-300">Start</a>
+          <a href="#leistungen" class="nav-link text-xs tracking-widest uppercase text-slate-light hover:text-slate transition-colors duration-300">Leistungen</a>
+          <a href="#versprechen" class="nav-link text-xs tracking-widest uppercase text-slate-light hover:text-slate transition-colors duration-300">Über uns</a>
+          <a href="#kontakt" class="nav-link text-xs tracking-widest uppercase text-slate-light hover:text-slate transition-colors duration-300">Kontakt</a>
+          <div class="w-px h-4 bg-slate/10"></div>
+          <a href="tel:+49621574955" class="text-xs tracking-wider text-slate-muted hover:text-slate transition-colors duration-300">
+            0621 / 574955
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="Menü öffnen">
+          <span class="block w-6 h-px bg-slate transition-all duration-300"></span>
+          <span class="block w-4 h-px bg-slate transition-all duration-300 ml-auto"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 bg-sand lg:hidden">
+    <div class="flex flex-col items-center justify-center h-full gap-8">
+      <a href="#start" class="mobile-nav-link font-serif text-3xl text-slate tracking-wide">Start</a>
+      <a href="#leistungen" class="mobile-nav-link font-serif text-3xl text-slate tracking-wide">Leistungen</a>
+      <a href="#versprechen" class="mobile-nav-link font-serif text-3xl text-slate tracking-wide">Über uns</a>
+      <a href="#kontakt" class="mobile-nav-link font-serif text-3xl text-slate tracking-wide">Kontakt</a>
+      <div class="divider w-24 my-4"></div>
+      <a href="tel:+49621574955" class="text-sm tracking-wider text-slate-muted">0621 / 574955</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="start" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <!-- Background Image -->
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=2000&q=80"
+          alt="Luxuriöses Master-Badezimmer mit freistehender Badewanne"
+          class="hero-image w-full h-full object-cover"
+        >
+        <div class="absolute inset-0 bg-gradient-to-b from-sand/30 via-sand/50 to-sand/90"></div>
+        <div class="absolute inset-0 bg-white/20"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 text-center px-6 max-w-4xl mx-auto pt-24">
+        <p class="fade-in text-xs tracking-ultra uppercase text-slate-light mb-8">
+          Fliesen-, Heizung- und Sanitär-Meisterbetrieb
+        </p>
+        <h1 class="fade-in fade-in-delay-1 font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-slate leading-tight mb-8">
+          Lebensraum Bad.<br>
+          <span class="italic font-normal">Alles aus einer Hand.</span>
+        </h1>
+        <div class="fade-in fade-in-delay-2 divider w-32 mx-auto mb-8"></div>
+        <p class="fade-in fade-in-delay-2 text-sm sm:text-base text-slate-light max-w-2xl mx-auto leading-relaxed tracking-wide">
+          Ihr Meisterbetrieb für exklusive Fliesenarbeiten, Naturstein und moderne Sanitärtechnik in Ludwigshafen.
+        </p>
+        <div class="fade-in fade-in-delay-3 mt-12">
+          <a href="#leistungen" class="inline-block text-xs tracking-widest uppercase border border-slate/20 px-10 py-4 hover:bg-slate hover:text-sand transition-all duration-500">
+            Unsere Leistungen
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+        <span class="text-[10px] tracking-ultra uppercase text-slate-muted">Entdecken</span>
+        <div class="w-px h-12 bg-gradient-to-b from-slate/30 to-transparent animate-pulse"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LEISTUNGEN
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="leistungen" class="py-24 lg:py-40">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <!-- Section Header -->
+        <div class="text-center mb-20 lg:mb-32 fade-in">
+          <p class="text-xs tracking-ultra uppercase text-slate-muted mb-4">Kompetenz &amp; Handwerk</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-slate">
+            Unsere Leistungen
+          </h2>
+          <div class="divider w-24 mx-auto mt-8"></div>
+        </div>
+
+        <!-- Service 1: Fliesen, Marmor & Granit -->
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-24 lg:mb-40">
+          <div class="fade-in order-2 lg:order-1 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80"
+              alt="Edle Marmorfliesen und Naturstein-Verlegung"
+              class="service-image w-full aspect-[4/5] object-cover"
+            >
+          </div>
+          <div class="fade-in fade-in-delay-1 order-1 lg:order-2 lg:pl-8">
+            <span class="text-xs tracking-ultra uppercase text-slate-muted">01</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-light text-slate mt-4 mb-6">
+              Fliesen, Marmor<br>&amp; Granit
+            </h3>
+            <div class="divider w-16 mb-8"></div>
+            <p class="text-slate-light leading-relaxed tracking-wide mb-8">
+              Präzise Verlegung von großformatigen Fliesen, edlem Marmor und robustem Granit für Böden, Wände und Terrassen. Jedes Material wird mit höchster Sorgfalt ausgewählt und meisterhaft verarbeitet – für Oberflächen, die Generationen überdauern.
+            </p>
+            <ul class="space-y-3 text-sm text-slate-muted tracking-wide">
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-px bg-slate/20"></span>
+                Großformatige Fliesenverlegung
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-px bg-slate/20"></span>
+                Naturstein &amp; Marmorarbeiten
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-px bg-slate/20"></span>
+                Terrassen &amp; Außenbereiche
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Service 2: Heizung & Sanitär -->
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div class="fade-in lg:pr-8">
+            <span class="text-xs tracking-ultra uppercase text-slate-muted">02</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-light text-slate mt-4 mb-6">
+              Heizung<br>&amp; Sanitär
+            </h3>
+            <div class="divider w-16 mb-8"></div>
+            <p class="text-slate-light leading-relaxed tracking-wide mb-8">
+              Moderne Heizsysteme, barrierefreie Bäder und fachgerechte Sanitärinstallationen für maximalen Komfort. Von der energieeffizienten Wärmeversorgung bis zur perfekt abgestimmten Armatur – wir schaffen Räume zum Wohlfühlen.
+            </p>
+            <ul class="space-y-3 text-sm text-slate-muted tracking-wide">
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-px bg-slate/20"></span>
+                Moderne Heizsysteme
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-px bg-slate/20"></span>
+                Barrierefreie Bäder
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-px bg-slate/20"></span>
+                Sanitärinstallationen
+              </li>
+            </ul>
+          </div>
+          <div class="fade-in fade-in-delay-1 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80"
+              alt="Moderne Sanitärarmaturen und Heiztechnik"
+              class="service-image w-full aspect-[4/5] object-cover"
+            >
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         DAS VERSPRECHEN
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="versprechen" class="relative py-32 lg:py-48 overflow-hidden">
+      <!-- Subtle background texture -->
+      <div class="absolute inset-0 bg-slate/[0.03]"></div>
+      <div class="absolute inset-0" style="background-image: url('https://images.unsplash.com/photo-1615529182904-1487c3e4cbae?auto=format&fit=crop&w=2000&q=80'); background-size: cover; background-position: center; opacity: 0.04;"></div>
+
+      <div class="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
+        <div class="fade-in">
+          <p class="text-xs tracking-ultra uppercase text-slate-muted mb-6">Das Versprechen</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-light text-slate leading-tight mb-10">
+            Seit über 25 Jahren<br>
+            <span class="italic">Ihr Partner</span>
+          </h2>
+          <div class="divider w-32 mx-auto mb-10"></div>
+          <p class="text-base sm:text-lg text-slate-light leading-relaxed tracking-wide max-w-2xl mx-auto mb-6">
+            Über 25 Jahre Kompetenz und Service aus einer Hand – das ist unser Versprechen an Sie. Schlüsselfertige Komplettbäder ohne Stress: Von der ersten Planung über die Materialauswahl bis zur letzten Fuge koordinieren wir jeden Schritt.
+          </p>
+          <p class="text-sm text-slate-muted leading-relaxed tracking-wide max-w-xl mx-auto">
+            Kein Koordinationsaufwand, keine versteckten Kosten, kein Stress. Ein Ansprechpartner, ein Ergebnis – Ihr Traumbad, perfekt umgesetzt.
+          </p>
+        </div>
+
+        <!-- Stats -->
+        <div class="fade-in fade-in-delay-2 grid grid-cols-3 gap-8 mt-20 pt-16 border-t border-slate/10 max-w-2xl mx-auto">
+          <div>
+            <span class="font-serif text-3xl sm:text-4xl text-slate">25+</span>
+            <p class="text-[10px] sm:text-xs tracking-widest uppercase text-slate-muted mt-2">Jahre Erfahrung</p>
+          </div>
+          <div>
+            <span class="font-serif text-3xl sm:text-4xl text-slate">1</span>
+            <p class="text-[10px] sm:text-xs tracking-widest uppercase text-slate-muted mt-2">Ansprechpartner</p>
+          </div>
+          <div>
+            <span class="font-serif text-3xl sm:text-4xl text-slate">100%</span>
+            <p class="text-[10px] sm:text-xs tracking-widest uppercase text-slate-muted mt-2">Aus einer Hand</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         KONTAKT
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="kontakt" class="py-24 lg:py-40">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
+
+          <!-- Contact Info -->
+          <div class="fade-in">
+            <p class="text-xs tracking-ultra uppercase text-slate-muted mb-4">Kontakt</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-slate mb-8">
+              Lassen Sie uns<br>
+              <span class="italic">sprechen</span>
+            </h2>
+            <div class="divider w-16 mb-10"></div>
+            <p class="text-slate-light leading-relaxed tracking-wide mb-12 max-w-md">
+              Wir freuen uns auf Ihr Projekt. Ob Neubau, Renovierung oder Reparatur – kontaktieren Sie uns für eine unverbindliche Beratung.
+            </p>
+
+            <div class="space-y-8">
+              <div>
+                <p class="text-[10px] tracking-ultra uppercase text-slate-muted mb-2">Adresse</p>
+                <p class="text-slate tracking-wide">
+                  Karolina-Burger-Straße 9<br>
+                  67065 Ludwigshafen am Rhein
+                </p>
+              </div>
+              <div>
+                <p class="text-[10px] tracking-ultra uppercase text-slate-muted mb-2">Telefon</p>
+                <a href="tel:+49621574955" class="text-slate tracking-wide hover:text-slate-light transition-colors duration-300">
+                  0621 / 574955
+                </a>
+              </div>
+              <div>
+                <p class="text-[10px] tracking-ultra uppercase text-slate-muted mb-2">E-Mail</p>
+                <a href="mailto:info@ernst-horn-gmbh.de" class="text-slate tracking-wide hover:text-slate-light transition-colors duration-300">
+                  info@ernst-horn-gmbh.de
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Visual -->
+          <div class="fade-in fade-in-delay-1 relative">
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+                alt="Elegantes Badezimmer-Studio Ambiente"
+                class="service-image w-full aspect-[4/3] object-cover"
+              >
+            </div>
+            <!-- Floating Card -->
+            <div class="absolute -bottom-8 -left-4 lg:-left-8 bg-sand border border-slate/10 p-8 lg:p-10 shadow-sm max-w-xs">
+              <p class="font-serif text-xl text-slate mb-2">Ernst Horn GmbH</p>
+              <p class="text-xs tracking-wider text-slate-muted">Meisterbetrieb seit über 25 Jahren</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════ -->
+  <footer class="border-t border-slate/10 py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+
+        <div class="text-center lg:text-left">
+          <span class="font-serif text-lg tracking-ultra uppercase text-slate">Ernst Horn</span>
+          <p class="text-xs text-slate-muted mt-2 tracking-wide">
+            Fliesen-, Heizung- und Sanitär-Meisterbetrieb
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap justify-center gap-6 lg:gap-8">
+          <a href="#start" class="text-[10px] tracking-widest uppercase text-slate-muted hover:text-slate transition-colors">Start</a>
+          <a href="#leistungen" class="text-[10px] tracking-widest uppercase text-slate-muted hover:text-slate transition-colors">Leistungen</a>
+          <a href="#versprechen" class="text-[10px] tracking-widest uppercase text-slate-muted hover:text-slate transition-colors">Über uns</a>
+          <a href="#kontakt" class="text-[10px] tracking-widest uppercase text-slate-muted hover:text-slate transition-colors">Kontakt</a>
+        </nav>
+
+        <p class="text-[10px] text-slate-muted/60 tracking-wide text-center lg:text-right max-w-xs">
+          Dies ist ein unbeschränkter Design-Entwurf zur Modernisierung der Webpräsenz.
+        </p>
+
+      </div>
+
+      <div class="divider w-full mt-12 mb-8"></div>
+
+      <p class="text-center text-[10px] text-slate-muted/40 tracking-wider">
+        &copy; 2026 Ernst Horn GmbH. Alle Rechte vorbehalten.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════════════════ -->
+  <script>
+    // Intersection Observer for fade-in animations
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Trigger hero animations immediately
+    document.querySelectorAll('#start .fade-in').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 200 + i * 150);
+    });
+
+    // Hero image zoom effect
+    window.addEventListener('load', () => {
+      document.body.classList.add('hero-loaded');
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        header.classList.add('header-scrolled');
+      } else {
+        header.classList.remove('header-scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
